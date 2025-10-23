@@ -1,4 +1,4 @@
-# Installation
+# IOS Installation
 This guide assumes that you have the custom customer framework link and Auth
 
 # XCode 

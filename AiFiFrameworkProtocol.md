@@ -127,7 +127,7 @@ func aiFi_jamsFound(jams:[String:String])
 
 ## Messaging Callback
 ### aiFi_gotMessage
-Called when a message is received that has been send by using TODO: link correct function here
+Called when a message is received that has been send by using [sendMessage](AiFiFrameworkInterface)
 ```Swift
 func aiFi_gotMessage(messageData: Data)
 ```

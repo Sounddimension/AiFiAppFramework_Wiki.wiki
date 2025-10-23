@@ -8,7 +8,7 @@ AiFiFrameworkInterface
 | -------------- | --------------- |
 | [AiFiFrameworkProtocol](AiFiFrameworkProtocol)? | [var delegate](#delegate)``: ``[`AiFiFrameworkProtocol`](AiFiFrameworkProtocol)``? { get set }``<br> he delegate that conforms to [AiFiFrameworkProtocol](AiFiFrameworkProtocol) to receive framework callbacks.|
 | String | [var name: String { get set }](#name)<br> The name assigned to this framework instance.|
-| Bool | ````[var isFrameworkConfigured: Bool { get }](#isFrameworkConfigured)<br> Indicates whether the framework has been configured.|
+| Bool | [var isFrameworkConfigured: Bool { get }](#isFrameworkConfigured)<br> Indicates whether the framework has been configured.|
 
 ## Methods
 | Public methods | |
