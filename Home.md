@@ -13,11 +13,8 @@ The system will independently handle keeping everybody synced and much more.
 
 
 # Installation
-- IOS(TODO: Link)
-- Android(TODO: Link)
+- [IOS](installios.md)
+- Android(Not done yet)
 
-
-# Documentation
-link to documentation
 
 
