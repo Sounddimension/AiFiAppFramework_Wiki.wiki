@@ -13,7 +13,7 @@ The system will independently handle keeping everybody synced and much more.
 
 
 # Installation
-- [IOS](installios.md)
+- [IOS](https://github.com/Sounddimension/AiFiAppFramework_Wiki/wiki/installios)
 - Android(Not done yet)
 
 
