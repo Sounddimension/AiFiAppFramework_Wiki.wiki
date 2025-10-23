@@ -391,7 +391,7 @@ func performCheckForPermission(resources: [PermissionResource])
 
 | Parameter | |
 | -------------- | --------------- |
-| [PermissionResource] | resources: An array of `PermissionResource` values indicating which permissions will be requested. These values are provided via the `aiFi_frameworkWillAskForPermission` callback.|
+| [[PermissionResource](PermissionResource)] | resources: An array of [`PermissionResource`](PermissionResource) values indicating which permissions will be requested. These values are provided via the `aiFi_frameworkWillAskForPermission` callback.|
 
 ## Jam Map
 ### getJamMap
