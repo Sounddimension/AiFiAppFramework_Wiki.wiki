@@ -5,27 +5,27 @@ An interface definition for the AiFiStreaming framework to inform of any changes
 # Summary
 | Public methods |  |
 | -------------- | --------------- |
-| Void | ``aiFi_licenceInfo(keyType: ``[`AiFiKeyType`](AiFiKeyType.md)``, status: ``[`AiFiLicenceStatus`](AiFiLicenceStatus.md)``, expiryDate: Date?)`` <br> Called by the framework when done calculating the given API key. |
-| Void | ``aiFi_notAllowedAction(reason: ``[`ActionNotAllowedReason`](ActionNotAllowedReason.md)``)`` <br> Called when any action has been refused by the framework |
+| Void | ``aiFi_licenceInfo(keyType: ``[`AiFiKeyType`](AiFiKeyType)``, status: ``[`AiFiLicenceStatus`](AiFiLicenceStatus)``, expiryDate: Date?)`` <br> Called by the framework when done calculating the given API key. |
+| Void | ``aiFi_notAllowedAction(reason: ``[`ActionNotAllowedReason`](ActionNotAllowedReason)``)`` <br> Called when any action has been refused by the framework |
 | Void | ``aiFi_internalGuiControlStatus(isControlling: Bool)`` <br> Callback notifying whether the framework has internal GUI control. |
-| Void | ``aiFi_jamStateChanged(newState: ``[`JamState`](JamState.md)``)`` <br>Called when the jam state changes. |
+| Void | ``aiFi_jamStateChanged(newState: ``[`JamState`](JamState)``)`` <br>Called when the jam state changes. |
 | Void | ``aiFi_startedNewJam(jamKey: String)`` <br> Called when a jam session has been started. |
 | Void | ``aiFi_failedConnectionToJam(because: String)`` <br> Called when communication or connection has failed between devices |
 | Void | ``aiFi_membersOfHiveChanged(numberOfMembers: Int)``<br> Called when the number of members in the hive (jam) has changed |
-| Void | ``aiFi_newHiveInfo(participators: [``[`JamParticipatorInfo`](JamParticipatorInfo.md)``], hostId: UUID)``<br> Provides updated hive information including participants and the host ID. |
+| Void | ``aiFi_newHiveInfo(participators: [``[`JamParticipatorInfo`](JamParticipatorInfo)``], hostId: UUID)``<br> Provides updated hive information including participants and the host ID. |
 | Void | ``aiFi_jamsFound(jams:[String:String])`` <br> Called when jams have been found while scanning for jams. |
 | Void | ``aiFi_gotMessage(messageData: Data)`` <br> Called when a message has been recieved from another device in the jam |
 | Void | ``aiFi_aiFiActiveChanged(isActive: Bool)`` <br> Called when AiFi has been toggles. <br>Note: this is a demo function |
 | Void | ``aiFi_playerError(description: String)`` <br> Called when the player inside AiFiStreaming has encountered an error |
-| Void | ``aiFi_playerStateChanged(newState: ``[`PlayerState`](PlayerState.md)``)`` <br> Called when the audio player state has changed |
+| Void | ``aiFi_playerStateChanged(newState: ``[`PlayerState`](PlayerState)``)`` <br> Called when the audio player state has changed |
 | Void | ``aiFi_playerProgress(seconds: Double)`` <br> Called periodically to update player progress. |
 | Void | ``aiFi_playerReachedEndOfSong(nextSongIsPrepared: Bool)`` <br> Called When the player has reached the end of the given source |
 | Void | ``aiFi_playerStartTimeStamp(startTime: UInt64, sampleTime: Int64)`` <br> Provides a timestamp for when playback started. This is used when playing an video source |
 | Void | ``aiFi_connectionStatus(status: String)`` <br> Provides connection status information. |
 | Void | ``aiFi_newHiveFormation(formation: String)`` <br> Provides details about the new hive formation. |
-| Void | ``aiFi_connectionBouncingInfo(connBouncing: ``[`ConnectionBouncingInfo_t`](ConnectionBouncingInfo_t.md)``)`` <br> Provides connection bouncing information.  |
+| Void | ``aiFi_connectionBouncingInfo(connBouncing: ``[`ConnectionBouncingInfo_t`](ConnectionBouncingInfo_t)``)`` <br> Provides connection bouncing information.  |
 | Void | ``aiFi_noValidJamsFound()``<br> Called when no valid jams are found.|
-| Void | ``aiFi_frameworkWillAskForPermission(forResources: [``[`PermissionResource`](PermissionResource.md)])``<br> Notifies the host app that the framework is about to request system permissions. |
+| Void | ``aiFi_frameworkWillAskForPermission(forResources: [``[`PermissionResource`](PermissionResource)])``<br> Notifies the host app that the framework is about to request system permissions. |
 | Bool | ``aiFi_doIGotPermissionToUseMic()``<br> Checks whether permission to use the microphone has been granted. |
 | Void | ``aiFi_listenForJamLatencyStarted()``<br> Called when the framework starts listening for jam latency. |
 | Void | ``aiFi_listenForJamLatencyDone()``<br> Called when the framework has finished listening for jam latency.|
@@ -43,8 +43,8 @@ func aiFi_licenceInfo(keyType: AiFiKeyType, status: AiFiLicenceStatus, expiryDat
 
 | Parameters |  |
 | -------------- | --------------- |
-| [AiFiKeyType](AiFiKeyType.md) | keyType: The type of key (test or production). |
-| [AiFiLicenceStatus](AiFiLicenceStatus.md) | status: The current license status.|
+| [AiFiKeyType](AiFiKeyType) | keyType: The type of key (test or production). |
+| [AiFiLicenceStatus](AiFiLicenceStatus) | status: The current license status.|
 | Date? | expiryDate: The expiry date of the license, if applicable.|
 
 ### aiFi_notAllowedAction
@@ -54,7 +54,7 @@ func aiFi_notAllowedAction(reason: ActionNotAllowedReason)
 ```
 | Parameters | |
 | -------------- | --------------- |
-| [ActionNotAllowedReason](ActionNotAllowedReason.md) |  Parameter reason: The reason why the action was disallowed.|
+| [ActionNotAllowedReason](ActionNotAllowedReason) |  Parameter reason: The reason why the action was disallowed.|
 
 ### aiFi_internalGuiControlStatus
 Callback notifying whether the framework has internal GUI control for the provided FAB.
@@ -75,7 +75,7 @@ func aiFi_jamStateChanged(newState: JamState)
 
 | Parameters | |
 | -------------- | --------------- |
-| [JamState](JamState.md) | Parameter newState: The new state of the jam.|
+| [JamState](JamState) | Parameter newState: The new state of the jam.|
 
 ### aiFi_startedNewJam
 Called when a new jam session is started by us or when current device joined the jam.
@@ -112,7 +112,7 @@ func aiFi_newHiveInfo(participators: [JamParticipatorInfo], hostId: UUID)
 ```
 | Parameters | |
 | -------------- | --------------- |
-| [[JamParticipatorInfo](JamParticipatorInfo.md) ]| participators: An array of [JamParticipatorInfo](JamParticipatorInfo.md) structures.|
+| [[JamParticipatorInfo](JamParticipatorInfo) ]| participators: An array of [JamParticipatorInfo](JamParticipatorInfo) structures.|
 | UUID | hostId: The UUID of the host. |
 
 ## Quick Join Callback
@@ -162,7 +162,7 @@ func aiFi_playerStateChanged(newState: PlayerState)
 ```
 | Parameters | |
 | -------------- | --------------- |
-| [PlayerState](PlayerState.md) | newState: The new state of the player.|
+| [PlayerState](PlayerState) | newState: The new state of the player.|
 
 ### aiFi_playerProgress
 Called periodically to update player progress.
@@ -219,7 +219,7 @@ func aiFi_connectionBouncingInfo(connBouncing: ConnectionBouncingInfo_t)
 ```
 | Parameters | |
 | -------------- | --------------- |
-| [ConnectionBouncingInfo_t](ConnectionBouncingInfo_t.md) | connBouncing: A value from the [ConnectionBouncingInfo_t](ConnectionBouncingInfo_t.md) enumeration.|
+| [ConnectionBouncingInfo_t](ConnectionBouncingInfo_t) | connBouncing: A value from the [ConnectionBouncingInfo_t](ConnectionBouncingInfo_t) enumeration.|
 
 ### aiFi_noValidJamsFound
 Called when no valid jams are found.
@@ -236,7 +236,7 @@ func aiFi_noValidJamsFound()
  will be requested, by presenting a custom explanation UI (e.g., a modal or onboarding screen).
 
  To proceed with the actual system permission request, the app must call
- `performCheckForPermission(resources:)` with the same [PermissionResource](PermissionResource.md) values passed here.
+ `performCheckForPermission(resources:)` with the same [PermissionResource](PermissionResource) values passed here.
  - Note: If you do not wish to present any custom explanation to the user, you may
  immediately call `performCheckForPermission(resources:)` within this callback.
 
@@ -246,7 +246,7 @@ func aiFi_frameworkWillAskForPermission(forResources: [PermissionResource])
 
 | Parameters | |
 | -------------- | --------------- |
-| [PermissionResource] | forResources: An array of [PermissionResource](PermissionResource.md) values representing the permissions |
+| [PermissionResource] | forResources: An array of [PermissionResource](PermissionResource) values representing the permissions |
 
 ### aiFi_frameworkLacksNetworkPermission
 Called when the framework lacks network permission.

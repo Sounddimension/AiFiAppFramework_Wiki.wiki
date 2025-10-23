@@ -45,7 +45,7 @@ TODO: explain theme here and exand on it in FAB documentation
 
 
 ## Permissions
-The framework will ask for permissions through [aiFi_frameworkWillAskForPermission](AiFiFrameworkProtocol.md#aiFi_frameworkWillAskForPermission)
+The framework will ask for permissions through [aiFi_frameworkWillAskForPermission](AiFiFrameworkProtocol#aiFi_frameworkWillAskForPermission)
 
 | Permission | Description |
 | -------------- | --------------- |
@@ -78,5 +78,5 @@ AiFiFramework.shared.cloudDelegate = self
 AiFiFramework.shared.configure()
 ```
 
-More info on the delegates are found here [AiFiFrameworkProtocol](AiFiFrameworkProtocol) and [AiFiCloudProtocol](AiFiCloudProtocol.md), though note that the *cloudDelegate* is optional
+More info on the delegates are found here [AiFiFrameworkProtocol](AiFiFrameworkProtocol) and [AiFiCloudProtocol](AiFiCloudProtocol), though note that the *cloudDelegate* is optional
 

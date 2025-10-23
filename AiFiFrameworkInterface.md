@@ -6,7 +6,7 @@ AiFiFrameworkInterface
 ## Variables
 | Public variables | |
 | -------------- | --------------- |
-| [AiFiFrameworkProtocol](AiFiFrameworkProtocol.md)? | ``var delegate: ``[`AiFiFrameworkProtocol`](AiFiFrameworkProtocol.md)``? { get set }``<br> he delegate that conforms to [AiFiFrameworkProtocol](AiFiFrameworkProtocol.md) to receive framework callbacks.|
+| [AiFiFrameworkProtocol](AiFiFrameworkProtocol)? | ``var delegate: ``[`AiFiFrameworkProtocol`](AiFiFrameworkProtocol)``? { get set }``<br> he delegate that conforms to [AiFiFrameworkProtocol](AiFiFrameworkProtocol) to receive framework callbacks.|
 | String | ``var name: String { get set }``<br> The name assigned to this framework instance.|
 | Bool | ``var isFrameworkConfigured: Bool { get }``<br> Indicates whether the framework has been configured.|
 
@@ -15,7 +15,7 @@ AiFiFrameworkInterface
 | -------------- | --------------- |
 | String | [`getFrameworkVersion()`](#getFrameworkVersion)<br> Retrieves the current version of the framework.|
 | Void | [`configure()`](#configure)<br> Configures the AiFi framework.|
-| [JamState](JamState.md) | [`getJamState()`](#getJamState)<br> Retrieves the current jam state.|
+| [JamState](JamState) | [`getJamState()`](#getJamState)<br> Retrieves the current jam state.|
 | String | ``getJamKey()``<br> Retrievesthe jam key. |
 | Int | ``numberOfMembersInJam()``<br> Retrieves the count of devices in the current jam |
 | Void | ``actAsNormalPlayer()``<br> Sets the player to act as a normal (non-jam) player.|
@@ -28,11 +28,11 @@ AiFiFrameworkInterface
 | Void | ``sendMessage(dataToSend: Data)``<br> Sends a message to other participants in the jam.|
 | Bool | ``isAiFiActive()``<br> Checks if the AiFi feature is active.|
 | Void | ``toggleAiFi()``<br> Toggles the state of the AiFi feature.|
-| [PlayerState](PlayerState.md) | ``getPlayerState()``<br> Retrieves the current state of the player.|
+| [PlayerState](PlayerState) | ``getPlayerState()``<br> Retrieves the current state of the player.|
 | Void | ``setSourceLocalFile(_ url: URL)``<br> Sets the audio source from a local file URL.|
 | Void | ``setSourceLocalFile(_ file: AVAudioFile)``<br> Sets the audio source from an AVAudioFile.|
 | Void | ``setSourceLocalFile(_ file: AVAudioFile)``<br> Sets the audio source from an AVAudioFile.|
-| Void | ``setSourceCustomSource(_ src: ``[`AiFiCustomAudioSource`](AiFiCustomAudioSource.md)``)``<br> Sets a custom audio source.|
+| Void | ``setSourceCustomSource(_ src: ``[`AiFiCustomAudioSource`](AiFiCustomAudioSource)``)``<br> Sets a custom audio source.|
 | Void | ``setSourceStream(_ url: URL, _ radioStreamFileTypeHint: AudioFileTypeID)``<br> Sets the audio source as a stream.|
 | Void | ``setSourceCloudFile(_ url: URLRequest, _ fileTypeHint: AudioFileTypeID)``<br> Sets the audio source from a cloud file.|
 | Void | ``setNoSource()``<br> Clears the current audio source.|
@@ -54,7 +54,7 @@ AiFiFrameworkInterface
 
 # Public variables
 ### delegate
-The delegate that conforms to [AiFiFrameworkProtocol](AiFiFrameworkProtocol.md) to receive framework callbacks.
+The delegate that conforms to [AiFiFrameworkProtocol](AiFiFrameworkProtocol) to receive framework callbacks.
 ```Swift
 var delegate: AiFiFrameworkProtocol? { get set }
 ```
@@ -98,7 +98,7 @@ func getJamState() -> JamState
 /// - Returns: 
 | Returns | |
 | -------------- | --------------- |
-| [JamState](JamState.md) | A [JamState](JamState.md) enumeration value. |
+| [JamState](JamState) | A [JamState](JamState) enumeration value. |
 
 ### getJamKey
 Retrieves the jam key.
@@ -207,7 +207,7 @@ func getPlayerState() -> PlayerState
 ```
 | Returns | |
 | -------------- | --------------- |
-| [PlayerState](PlayerState.md) |A [PlayerState](PlayerState.md) structure. |
+| [PlayerState](PlayerState) |A [PlayerState](PlayerState) structure. |
 
 ## Source Setting and Management
 Sets the audio source from a local file URL.
@@ -236,7 +236,7 @@ func setSourceCustomSource(_ src: AiFiCustomAudioSource)
 ```
 | Parameters | |
 | -------------- | --------------- |
-| [AiFiCustomAudioSource](AiFiCustomAudioSource.md) | src: An object conforming to [AiFiCustomAudioSource](AiFiCustomAudioSource.md).|
+| [AiFiCustomAudioSource](AiFiCustomAudioSource) | src: An object conforming to [AiFiCustomAudioSource](AiFiCustomAudioSource).|
 
 
 
