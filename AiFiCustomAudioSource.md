@@ -7,17 +7,17 @@ Conforming types provide audio format information and PCM audio data.
 ## Variables
 | Public Variables | |
 | -------------- | --------------- |
-| AVAudioFormat | ``var format: AVAudioFormat { get }``<br> The audio format of the custom source.|
-| Double | ``var songLengthInSeconds: Double { get }``<br> The total length of the audio source in seconds.|
+| AVAudioFormat | [var format: AVAudioFormat { get }](#format)<br> The audio format of the custom source.|
+| Double | [var songLengthInSeconds: Double { get }](#songLengthInSeconds)<br> The total length of the audio source in seconds.|
 
 ## Methods
 | Public methods | |
 | -------------- | --------------- |
-| AVAudioPCMBuffer? | ``readPCMPacket(numberOfFrames: Int) -> AVAudioPCMBuffer?``<br> Reads a packet of PCM audio data.|
-| Void | ``readPCMPacket(numberOfFrames: Int) -> AVAudioPCMBuffer?``<br> Reads a packet of PCM audio data.|
-| Void | ``seekTo(frame: Int)``<br> Seeks to a specific frame in the audio source.|
-| Bool | ``isAllDataRead() -> Bool``<br> Indicates whether all audio data has been read.|
-| Void | ``close()``<br> Closes the audio source and cleans up any resources.|
+| AVAudioPCMBuffer? | [readPCMPacket(numberOfFrames: Int) -> AVAudioPCMBuffer?](#readPCMPacket)<br> Reads a packet of PCM audio data.|
+| Void | ````[readPCMPacket(numberOfFrames: Int) -> AVAudioPCMBuffer?](#readPCMPacket)<br> Reads a packet of PCM audio data.|
+| Void | [`seekTo(frame: Int)`](#seekTo)<br> Seeks to a specific frame in the audio source.|
+| Bool | ````[isAllDataRead() -> Bool](#isAllDataRead)<br> Indicates whether all audio data has been read.|
+| Void | [`close()`](#close)<br> Closes the audio source and cleans up any resources.|
 
 # Public variables
 ### format
@@ -25,6 +25,7 @@ The audio format of the custom source.
 ```swift
 var format: AVAudioFormat { get }
 ```
+
 ### songLengthInSeconds
 The total length of the audio source in seconds.
 ```swift

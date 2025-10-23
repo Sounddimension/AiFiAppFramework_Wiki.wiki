@@ -6,9 +6,9 @@ AiFiFrameworkInterface
 ## Variables
 | Public variables | |
 | -------------- | --------------- |
-| [AiFiFrameworkProtocol](AiFiFrameworkProtocol)? | ``var delegate: ``[`AiFiFrameworkProtocol`](AiFiFrameworkProtocol)``? { get set }``<br> he delegate that conforms to [AiFiFrameworkProtocol](AiFiFrameworkProtocol) to receive framework callbacks.|
-| String | ``var name: String { get set }``<br> The name assigned to this framework instance.|
-| Bool | ``var isFrameworkConfigured: Bool { get }``<br> Indicates whether the framework has been configured.|
+| [AiFiFrameworkProtocol](AiFiFrameworkProtocol)? | [var delegate](#delegate)``: ``[`AiFiFrameworkProtocol`](AiFiFrameworkProtocol)``? { get set }``<br> he delegate that conforms to [AiFiFrameworkProtocol](AiFiFrameworkProtocol) to receive framework callbacks.|
+| String | [var name: String { get set }](#name)<br> The name assigned to this framework instance.|
+| Bool | ````[var isFrameworkConfigured: Bool { get }](#isFrameworkConfigured)<br> Indicates whether the framework has been configured.|
 
 ## Methods
 | Public methods | |
@@ -16,39 +16,39 @@ AiFiFrameworkInterface
 | String | [`getFrameworkVersion()`](#getFrameworkVersion)<br> Retrieves the current version of the framework.|
 | Void | [`configure()`](#configure)<br> Configures the AiFi framework.|
 | [JamState](JamState) | [`getJamState()`](#getJamState)<br> Retrieves the current jam state.|
-| String | ``getJamKey()``<br> Retrievesthe jam key. |
-| Int | ``numberOfMembersInJam()``<br> Retrieves the count of devices in the current jam |
-| Void | ``actAsNormalPlayer()``<br> Sets the player to act as a normal (non-jam) player.|
-| Void | ``startJamWithMeAsHost()``<br> Initiates a new jam session with the current device as the host.|
-| Void | ``joinJam(key: String)``<br> Joins a jam using the provided key.|
-| Void | ``rejoinJam()``<br> Rejoins the jam using the last used ID and key.|
-| Bool | ``canWeRejoin()``<br> Indicates whether rejoining the last jam is allowed.|
-| Void | ``lookForJams(scanTime: Double)``<br> Initiates a scan for nearby jams.|
-| Void | ``cancelLookForJams()``<br> Cancels the ongoing scan for jams.|
-| Void | ``sendMessage(dataToSend: Data)``<br> Sends a message to other participants in the jam.|
-| Bool | ``isAiFiActive()``<br> Checks if the AiFi feature is active.|
-| Void | ``toggleAiFi()``<br> Toggles the state of the AiFi feature.|
-| [PlayerState](PlayerState) | ``getPlayerState()``<br> Retrieves the current state of the player.|
-| Void | ``setSourceLocalFile(_ url: URL)``<br> Sets the audio source from a local file URL.|
-| Void | ``setSourceLocalFile(_ file: AVAudioFile)``<br> Sets the audio source from an AVAudioFile.|
-| Void | ``setSourceLocalFile(_ file: AVAudioFile)``<br> Sets the audio source from an AVAudioFile.|
-| Void | ``setSourceCustomSource(_ src: ``[`AiFiCustomAudioSource`](AiFiCustomAudioSource)``)``<br> Sets a custom audio source.|
-| Void | ``setSourceStream(_ url: URL, _ radioStreamFileTypeHint: AudioFileTypeID)``<br> Sets the audio source as a stream.|
-| Void | ``setSourceCloudFile(_ url: URLRequest, _ fileTypeHint: AudioFileTypeID)``<br> Sets the audio source from a cloud file.|
-| Void | ``setNoSource()``<br> Clears the current audio source.|
-| Void | ``prepareNextSource(_ url: URL)``<br> Prepares the next audio source from a URL.|
-| Void | ``prepareNextSource(_ url: URLRequest, _ fileTypeHint: AudioFileTypeID)``<br> Prepares the next audio source from a cloud file.|
-| Void | ``prepareNextSource(_ file: AVAudioFile)``<br> Prepares the next audio source from an AVAudioFile.|
-| Void | ``clearPreparedSource()``<br> Clears any prepared audio source.|
-| Void | ``playPause()``<br> Toggles between play and pause states.|
-| Void | ``pause()``<br> Pauses the audio playback.|
-| Void | ``play()``<br> Starts or resumes the audio playback.|
-| Void | ``seek(toSecond: Double)``<br> Seeks to a specific position in the current audio source.|
-| Void | ``jump(seconds: Double)``<br> Jumps forward or backward by a specified number of seconds.|
-| Void | ``setVolumne(volume: Float, forUnit: UUID)``<br> Sets the volume for a given unit.|
-| Void | ``triggerLatencyCheck()``<br> This will trigger a latency check to improve the jam audio|
-| Void | ``performCheckForPermission(resources: [PermissionResource])``<br> Triggers the system's permission prompt for the specified resources.|
-| [String] | ``getJamMap()``<br> Retrieves a map (or list) of jam sessions.|
+| String | [`getJamKey()`](#getJamKey)<br> Retrievesthe jam key. |
+| Int | [`numberOfMembersInJam()`](#numberOfMembersInJam)<br> Retrieves the count of devices in the current jam |
+| Void | [`actAsNormalPlayer()`](#actAsNormalPlayer)<br> Sets the player to act as a normal (non-jam) player.|
+| Void | [`startJamWithMeAsHost()`](#startJamWithMeAsHost)<br> Initiates a new jam session with the current device as the host.|
+| Void | [`joinJam(key: String)`](#joinJam)<br> Joins a jam using the provided key.|
+| Void | [`rejoinJam()`](#rejoinJam)<br> Rejoins the jam using the last used ID and key.|
+| Bool | [`canWeRejoin()`](#canWeRejoin)<br> Indicates whether rejoining the last jam is allowed.|
+| Void | [`lookForJams(scanTime: Double)`](#lookForJams)<br> Initiates a scan for nearby jams.|
+| Void | [`cancelLookForJams()`](#cancelLookForJams)<br> Cancels the ongoing scan for jams.|
+| Void | [`sendMessage(dataToSend: Data)`](#sendMessage)<br> Sends a message to other participants in the jam.|
+| Bool | [`isAiFiActive()`](#isAiFiActive)<br> Checks if the AiFi feature is active.|
+| Void | [`toggleAiFi()`](#toggleAiFi)<br> Toggles the state of the AiFi feature.|
+| [PlayerState](PlayerState) | [`getPlayerState()`](#getPlayerState)``<br> Retrieves the current state of the player.|
+| Void | [`setSourceLocalFile(_ url: URL)`](#setSourceLocalFile)<br> Sets the audio source from a local file URL.|
+| Void | [`setSourceLocalFile(_ file: AVAudioFile)`](#setSourceLocalFile)<br> Sets the audio source from an AVAudioFile.|
+| Void | [`setSourceLocalFile(_ file: AVAudioFile)`](#setSourceLocalFile)<br> Sets the audio source from an AVAudioFile.|
+| Void | [`setSourceCustomSource`](#setSourceCustomSource)``(_ src: ``[`AiFiCustomAudioSource`](AiFiCustomAudioSource)``)``<br> Sets a custom audio source.|
+| Void | [`setSourceStream(_ url: URL, _ radioStreamFileTypeHint: AudioFileTypeID)`](#setSourceStream)<br> Sets the audio source as a stream.|
+| Void | [`setSourceCloudFile(_ url: URLRequest, _ fileTypeHint: AudioFileTypeID)`](#setSourceCloudFile)<br> Sets the audio source from a cloud file.|
+| Void | [`setNoSource()`](#setNoSource)<br> Clears the current audio source.|
+| Void | [`prepareNextSource(_ url: URL)`](#prepareNextSource)<br> Prepares the next audio source from a URL.|
+| Void | [`prepareNextSource(_ url: URLRequest, _ fileTypeHint: AudioFileTypeID)`](#prepareNextSource)<br> Prepares the next audio source from a cloud file.|
+| Void | [`prepareNextSource(_ file: AVAudioFile)`](#prepareNextSource)<br> Prepares the next audio source from an AVAudioFile.|
+| Void | [`clearPreparedSource()`](#clearPreparedSource)<br> Clears any prepared audio source.|
+| Void | [`playPause()`](#playPause)<br> Toggles between play and pause states.|
+| Void | [`pause()`](#pause)<br> Pauses the audio playback.|
+| Void | [`play()`](#play)<br> Starts or resumes the audio playback.|
+| Void | [`seek(toSecond: Double)`](#seek)<br> Seeks to a specific position in the current audio source.|
+| Void | [`jump(seconds: Double)`](#jump)<br> Jumps forward or backward by a specified number of seconds.|
+| Void | [`setVolumne(volume: Float, forUnit: UUID)`](#setVolumne)<br> Sets the volume for a given unit.|
+| Void | [`triggerLatencyCheck()`](#triggerLatencyCheck)<br> This will trigger a latency check to improve the jam audio|
+| Void | [`performCheckForPermission(resources: [PermissionResource])`](#performCheckForPermission)<br> Triggers the system's permission prompt for the specified resources.|
+| [String] | [`getJamMap()`](#getJamMap())<br> Retrieves a map (or list) of jam sessions.|
 
 
 

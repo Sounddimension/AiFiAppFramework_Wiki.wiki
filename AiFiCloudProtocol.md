@@ -4,8 +4,8 @@ Using this Delegate asumes you have been given access to AiFi Database
 # Summary
 | Public method | |
 | -------------- | --------------- |
-| Void | ``aiFiCloud_firebaseLog(dataCollection: String, logData: [String: Any])``<br> Logs data to Firebase.|
-| Void | ``aiFiCloud_firebaseFetchDocument(fromCollection collection: String, documentId: String, completion: @escaping (Result<[String: Any], Error>) -> Void)``<br>Fetches a document from a Firebase collection.|
+| Void | [`aiFiCloud_firebaseLog(dataCollection: String, logData: [String: Any])`](#aiFiCloud_firebaseLog)<br> Logs data to Firebase.|
+| Void | [`aiFiCloud_firebaseFetchDocument(fromCollection collection: String, documentId: String, completion: @escaping (Result<[String: Any], Error>) -> Void)`](#aiFiCloud_firebaseFetchDocument)<br>Fetches a document from a Firebase collection.|
 
 
 # Public method
