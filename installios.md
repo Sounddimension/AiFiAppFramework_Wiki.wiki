@@ -80,5 +80,5 @@ AiFiFramework.shared.cloudDelegate = self
 AiFiFramework.shared.configure()
 ```
 
-More info on the delegates are found here [AiFiFrameworkProtocol](ios/AiFiFrameworkProtocol) and [AiFiCloudProtocol](AiFiCloudProtocol), though note that the *cloudDelegate* is optional
+More info on the delegates are found here [AiFiFrameworkProtocol](AiFiFrameworkProtocol) and [AiFiCloudProtocol](AiFiCloudProtocol), though note that the *cloudDelegate* is optional
 
