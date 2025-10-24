@@ -6,7 +6,7 @@ AiFiFrameworkInterface
 ## Variables
 | Public variables | |
 | -------------- | --------------- |
-| [AiFiFrameworkProtocol](AiFiFrameworkProtocol)? | [var delegate](#delegate)``: ``[`AiFiFrameworkProtocol`](AiFiFrameworkProtocol)``? { get set }``<br> he delegate that conforms to [AiFiFrameworkProtocol](AiFiFrameworkProtocol) to receive framework callbacks.|
+| [AiFiFrameworkProtocol](ios/AiFiFrameworkProtocol)? | [var delegate](#delegate)``: ``[`AiFiFrameworkProtocol`](ios/AiFiFrameworkProtocol)``? { get set }``<br> he delegate that conforms to [AiFiFrameworkProtocol](AiFiFrameworkProtocol) to receive framework callbacks.|
 | String | [var name: String { get set }](#name)<br> The name assigned to this framework instance.|
 | Bool | [var isFrameworkConfigured: Bool { get }](#isFrameworkConfigured)<br> Indicates whether the framework has been configured.|
 
@@ -28,7 +28,7 @@ AiFiFrameworkInterface
 | Void | [`sendMessage(dataToSend: Data)`](#sendMessage)<br> Sends a message to other participants in the jam.|
 | Bool | [`isAiFiActive()`](#isAiFiActive)<br> Checks if the AiFi feature is active.|
 | Void | [`toggleAiFi()`](#toggleAiFi)<br> Toggles the state of the AiFi feature.|
-| [PlayerState](PlayerState) | [`getPlayerState()`](#getPlayerState)``<br> Retrieves the current state of the player.|
+| [PlayerState](ios/PlayerState) | [`getPlayerState()`](#getPlayerState)``<br> Retrieves the current state of the player.|
 | Void | [`setSourceLocalFile(_ url: URL)`](#setSourceLocalFile)<br> Sets the audio source from a local file URL.|
 | Void | [`setSourceLocalFile(_ file: AVAudioFile)`](#setSourceLocalFile)<br> Sets the audio source from an AVAudioFile.|
 | Void | [`setSourceLocalFile(_ file: AVAudioFile)`](#setSourceLocalFile)<br> Sets the audio source from an AVAudioFile.|
@@ -207,7 +207,7 @@ func getPlayerState() -> PlayerState
 ```
 | Returns | |
 | -------------- | --------------- |
-| [PlayerState](PlayerState) |A [PlayerState](PlayerState) structure. |
+| [PlayerState](ios/PlayerState) |A [PlayerState](ios/PlayerState) structure. |
 
 ## Source Setting and Management
 Sets the audio source from a local file URL.
@@ -236,7 +236,7 @@ func setSourceCustomSource(_ src: AiFiCustomAudioSource)
 ```
 | Parameters | |
 | -------------- | --------------- |
-| [AiFiCustomAudioSource](AiFiCustomAudioSource) | src: An object conforming to [AiFiCustomAudioSource](AiFiCustomAudioSource).|
+| [AiFiCustomAudioSource](ios/AiFiCustomAudioSource) | src: An object conforming to [AiFiCustomAudioSource](ios/AiFiCustomAudioSource).|
 
 
 
