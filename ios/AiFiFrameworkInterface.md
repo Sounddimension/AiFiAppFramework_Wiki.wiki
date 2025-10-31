@@ -95,7 +95,7 @@ Retrieves the current jam state.
 ```swift
 func getJamState() -> JamState
 ```
-/// - Returns: 
+
 | Returns | |
 | -------------- | --------------- |
 | [JamState](JamState) | A [JamState](JamState) enumeration value. |

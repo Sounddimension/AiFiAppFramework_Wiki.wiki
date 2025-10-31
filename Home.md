@@ -21,7 +21,7 @@ The system will independently handle keeping everybody synced and much more.
 
 # Installation
 - [IOS](installios)
-- Android(Not done yet)
+- [Android](installandroid)
 
 
 

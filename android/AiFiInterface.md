@@ -8,7 +8,7 @@
 | Unit |  [`release()`](#release)<br/> This function will make the framework release all resources.|
 | Unit |  [`setName(name: String)`](#setName)<br/> Sets the name of user|
 | String |  [`getName()`](#getName)<br/> Gets the name of user|
-| JamState |  [`getJamState()`](#getJamState)<br/> returns the current state of the jam|
+| [JamState](JamState) |  [`getJamState()`](#getJamState)<br/> returns the current state of the jam|
 | String |  [`getJamKey()`](#getJamKey)<br/> returns the key of the current jam|
 | Int |  [`numberOfMembersInJam()`](#numberOfMembersInJam)<br/> Gets the count of members in the current jam|
 | Unit |  [`actAsNormalPlayer()`](#actAsNormalPlayer)<br/> Sets the player to act as a normal (non-jam) player.|
@@ -21,7 +21,7 @@
 | Unit |  [`sendMessage(dataToSend: ByteArray)`](#sendMessage)<br/> This will send a message to all members of the current jam. will send to all if host and to the host if guest|
 | Boolean |  [`isAiFiActive()`](#isAiFiActive)<br/> Checks if the AiFi Demo function is active.|
 | Unit |  [`toggleAiFi()`](#toggleAiFi)<br/> This will toggle the AiFi Demo function.|
-| PlayerState |  [`getPlayerState()`](#getPlayerState)<br/> Will return the current state of the player|
+| [PlayerState](PlayerState_a) |  [`getPlayerState()`](#getPlayerState)<br/> Will return the current state of the player|
 | Unit |  [`setRadioStreamSource(url:Uri)`](#setRadioStreamSource)<br/> Will set the source of a continous stream often times a radio stream|
 | Unit |  [`setSourceLocalFile(url: Uri)`](#setSourceLocalFile)<br/> Will set the source of a local file|
 | Unit |  [`setParcelFileDescriptorSource(audioSource: ParcelFileDescriptor)`](#setParcelFileDescriptorSource)<br/> Will set the source of a parcel file descriptor|
@@ -55,7 +55,7 @@ fun setAiFiDelegate(obj: AiFiInterfaceProtocol)
 
 | Parameters | |
 | -------------- | --------------- |
-| AiFiInterfaceProtocol | obj: The object that will recieve all the callbacks from AiFiStreaming framework |
+| [AiFiInterfaceProtocol](AiFiInterfaceProtocol) | obj: The object that will recieve all the callbacks from AiFiStreaming framework |
 
 ### release
 This function will make the framework release all resources.
@@ -89,7 +89,7 @@ fun getJamState(): JamState
 ```
 | Returns | |
 | -------------- | --------------- |
-| JamState | The current JamState |
+| [JamState](JamState) | The current JamState |
 
 ### getJamKey
 returns the key of the current jam
@@ -123,10 +123,10 @@ Initiates a new jam with this device as a host
 fun startJamWithMeAsHost()
 ```
 
-    /**
-     * 
-     * @param key String
-     */
+| Parameters | |
+| -------------- | --------------- |
+| Item1.1 | key: A three didget code in string format. |
+
 ### joinJam
 Joins the jam with the given key
 ```Kotlin
@@ -208,7 +208,7 @@ fun getPlayerState(): PlayerState
 
 | Returns | |
 | -------------- | --------------- |
-| PlayerState | The current PlayerState |
+| [PlayerState](PlayerState_a) | The current PlayerState |
 
 ### setRadioStreamSource
 Will set the source of a continous stream often times a radio stream
@@ -243,14 +243,14 @@ fun setParcelFileDescriptorSource(audioSource: ParcelFileDescriptor)
 
 
 ### setCustomAudioSource
-Will set the source of a AiFiCustomAudioSource
+Will set the source of a [AiFiCustomAudioSource](AiFiCustomAudioSource_a)
 ```Kotlin
 fun setCustomAudioSource(audioSource: AiFiCustomAudioSource)
 ```
 
 | Parameters | |
 | -------------- | --------------- |
-| AiFiCustomAudioSource | audioSource: A referens to the custom audio source |
+| [AiFiCustomAudioSource](AiFiCustomAudioSource_a) | audioSource: A referens to the custom audio source |
 
 ### prepareNextSource
 This will prepare the next given local source for a smooth transition
@@ -324,7 +324,7 @@ fun enablePermissions(permissions: List<Permissions>)
 
 | Parameters | |
 | -------------- | --------------- |
-| List\<Permissions\> | A list of permissions that have been granted |
+| List\<[Permissions](Permissions)\> | A list of permissions that have been granted |
 
 ### disablePermissions
 Call this when the user has denied us a permission so the framework can disable affected parts.
@@ -336,13 +336,8 @@ fun disablePermissions(permissions: List<Permissions>)
 
 | Parameters | |
 | -------------- | --------------- |
-| List\<Permissions\> | permissions: A list with permissions that have been denied |
+| List\<[Permissions](Permissions)\> | permissions: A list with permissions that have been denied |
 
-    /**
-     * 
-     * @param eval Int
-     * @param feedbackText String
-     */
 ### userFeedback
 If Firestore is connected this will send the feedback to our database. This is mostly used by internal apps but if given access to the Sounddimension FireStore this can be used to also send feedback to us.
 

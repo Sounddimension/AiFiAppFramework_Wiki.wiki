@@ -4,7 +4,7 @@
 ## Public variables
 | Public variables | |
 | -------------- | --------------- |
-| AiFiFormat | format: The format assosiated with this source |
+| [AiFiFormat](AiFiFormat) | format: The format assosiated with this source |
 | Double | songLengthInSeconds: The current playback position of the source |
 
 ## Public functions

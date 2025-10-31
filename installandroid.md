@@ -82,8 +82,6 @@ implementation('com.google.firebase:firebase-firestore-ktx:24.10.1')
 ## Code
 Now that we can start programming these are some of the important steps that must be done by you to allow AiFiStreaming framework to work normal.
 
-TODO: link all here
-
 First to get a refernse to the framework call it like this:
 ```kotlin
 val aifi = AiFiFactory.create(applicationContext, R.xml.aificonfig)
@@ -97,4 +95,4 @@ aifi.configure()
 ```
 
 
-More info on these functions here:
+More info on these interfaces here: [AiFiInterface](AiFiInterface) and [AiFiInterfaceProtocol](AiFiInterfaceProtocol)

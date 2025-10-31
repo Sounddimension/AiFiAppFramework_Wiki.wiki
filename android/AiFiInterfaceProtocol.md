@@ -3,7 +3,7 @@
 # Summary
 | Public function | |
 | -------------- | --------------- |
-| Unit |  [`aiFi_LicenseInfo(keyType: AiFiKeyType, status:AiFiLicenseStatus, expiryDate: Date)`](#aiFi_LicenseInfo)<br/>  This gets called when the provided api key in the config.xml file has been validated|
+| Unit |  [aiFi_licenceInfo](#aiFi_licenceInfo)``(keyType: ``[`AiFiKeyType`](AiFiKeyType)``, status: ``[`AiFiLicenceStatus`](AiFiLicenceStatus)<br/>  This gets called when the provided api key in the config.xml file has been validated|
 | Unit |  [`aiFi_jamStateChanged(newState: JamState)`](#aiFi_jamStateChanged)<br/> This gets called when the provided api key in the config.xml file has been validated |
 | Unit |  [`aiFi_startedNewJam(key:String)`](#aiFi_startedNewJam)<br/> This gets called when the state of the jam changes |
 | Unit |  [`aiFi_failedConnectionToJam(because: String)`](#aiFi_failedConnectionToJam)<br/> if the connection to the jam is lost this gets called with an explenation|
@@ -34,8 +34,8 @@ fun aiFi_LicenseInfo(keyType: AiFiKeyType, status:AiFiLicenseStatus, expiryDate:
 ```
 | Parameters | |
 | -------------- | --------------- |
-| AiFiKeyType| keyType: The type of key (test or production). |
-| AiFiLicenseStatus | status: The current license status.|
+| [AiFiKeyType](AiFiKeyType ) | keyType: The type of key (test or production). |
+| [AiFiLicenseStatus](AiFiLicenseStatus ) | status: The current license status.|
 | Date| expiryDate: The expiry date of the license, if applicable.|
 
 ## Jam portion
@@ -47,7 +47,7 @@ fun aiFi_jamStateChanged(newState: JamState)
 
 | Parameters | |
 | -------------- | --------------- |
-| JamState| newState: The new updated internal jam state. |
+| [JamState](JamState)| newState: The new updated internal jam state. |
 
 ### aiFi_startedNewJam
 This gets called after the framework has succesfully started a new jam with provided key
@@ -85,7 +85,7 @@ fun aiFi_newHiveInfo(participators: List<JamParticipatorInfo>, hostId: UUID)
 
 | Parameters | |
 | -------------- | --------------- |
-| List\<JamParticipatorInfo\>| participators: All the devices in the current jam |
+| List\<[JamParticipatorInfo](JamParticipatorInfo)\>| participators: All the devices in the current jam |
 | UUID| hostId: The current UUID for the host of this jam |
 
 ## Quick join functionality
@@ -142,7 +142,7 @@ fun aiFi_playerStateChanged(newState: PlayerState)
 ```
 | Parameters | |
 | -------------- | --------------- |
-| PlayerState| newState: The current updated state of the player.  |
+| [PlayerState](PlayerState_a)| newState: The current updated state of the player.  |
 
 ### aiFi_playerProgress
 Every 0,1 seconds this gets called with the current progress of the song
@@ -188,7 +188,7 @@ fun aiFi_requestPermission(permissions: Permissions):Boolean
 ```
 | Parameters |  |
 | -------------- | --------------- |
-| Permission | permisions: The requested permission |
+| [Permission](Permission ) | permisions: The requested permission |
 
 | Returns | |
 | -------------- | --------------- |
@@ -201,7 +201,7 @@ fun aiFi_connectionBouncingInfo(connBouncing: ConnectionBouncingInfo_t)
 ```
 | Parameters |  |
 | -------------- | --------------- |
-| ConnectionBouncingInfo_t| connBouncing: The bouncing info |
+| [ConnectionBouncingInfo_t](ConnectionBouncingInfo_t)| connBouncing: The bouncing info |
 
 ### aiFi_listenForJamLatencyStarted
 Once the framework has started a latency check to determine hardware delay this gets called
