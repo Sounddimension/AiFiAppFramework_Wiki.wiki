@@ -1,9 +1,10 @@
 <summary><b>
 
-  [Home](Home)
+##   [Home](Home)
   
 </b></summary>
-<details>
+
+<details open>
   <summary><b>Installation</b></summary>
 
   - [IOS](installios)
@@ -11,10 +12,10 @@
 
 </details>
 
-<details>
+<details open>
   <summary><b>Documentation</b></summary>
 
-  <details>
+  <details open>
     <summary><b>IOS</b></summary>
 
   - [AiFiFrameworkInterface](AiFiFrameworkInterface)
@@ -24,6 +25,7 @@
   - [AiFiCustomAudioSource](AiFiCustomAudioSource)
   - [JamParticipatorInfo](JamParticipatorInfo)
   - [JamState](JamState)
+  - [PlayerState](PlayerState)
   - [ActionNotAllowedReason](ActionNotAllowedReason)
   - [AiFiKeyType](AiFiKeyType)
   - [AiFiLicenceStatus](AiFiLicenceStatus)
@@ -34,10 +36,22 @@
 
   </details>
 
-  <details>
+  <details open>
     <summary><b>Android</b></summary>
 
-    - Comming soon
+  - [AiFiInterface](AiFiInterface)
+  - [AiFiInterfaceProtocol](AiFiInterfaceProtocol)
+  - [AiFiCustomAudioSource](AiFiCustomAudioSource_a)
+  - [JamParticipatorInfo](JamParticipatorInfo)
+  - [JamState](JamState)
+  - [PlayerState](PlayerState_a)
+  - [AiFiKeyType](AiFiKeyType)
+  - [AiFiLicenceStatus](AiFiLicenceStatus)
+  - [ConnectionBouncingInfo_t](ConnectionBouncingInfo_t)
+  - [DeviceOS](DeviceOS)
+  - [PlayButtonIcon](PlayButtonIcon)
+  - [Permissions](Permissions)
+  - [AiFiBitRate](AiFiBitRate)
 
   </details>
 </details>
