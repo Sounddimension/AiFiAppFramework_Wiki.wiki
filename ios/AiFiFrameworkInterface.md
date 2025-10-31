@@ -28,7 +28,7 @@ AiFiFrameworkInterface
 | Void | [`sendMessage(dataToSend: Data)`](#sendMessage)<br> Sends a message to other participants in the jam.|
 | Bool | [`isAiFiActive()`](#isAiFiActive)<br> Checks if the AiFi feature is active.|
 | Void | [`toggleAiFi()`](#toggleAiFi)<br> Toggles the state of the AiFi feature.|
-| [PlayerState](PlayerState) | [`getPlayerState()`](#getPlayerState)``<br> Retrieves the current state of the player.|
+| [PlayerState](PlayerState) | [`getPlayerState()`](#getPlayerState)<br> Retrieves the current state of the player.|
 | Void | [`setSourceLocalFile(_ url: URL)`](#setSourceLocalFile)<br> Sets the audio source from a local file URL.|
 | Void | [`setSourceLocalFile(_ file: AVAudioFile)`](#setSourceLocalFile)<br> Sets the audio source from an AVAudioFile.|
 | Void | [`setSourceLocalFile(_ file: AVAudioFile)`](#setSourceLocalFile)<br> Sets the audio source from an AVAudioFile.|
