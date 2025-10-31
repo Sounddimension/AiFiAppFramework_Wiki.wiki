@@ -8,7 +8,7 @@
   <summary><b>Installation</b></summary>
 
   - [IOS](installios)
-  - Android (coming soon)
+  - [Android](installandroid)
 
 </details>
 
