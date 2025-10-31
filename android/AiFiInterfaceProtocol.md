@@ -107,7 +107,7 @@ fun aiFi_noJamsFound()
 
 ## Messaging
 ### aiFi_gotMessage
-This gets called when we recieve a message from the host if we are a guest or a guest if we are a host. TODO: link func here
+This gets called when we recieve a message from the host if we are a guest or a guest if we are a host. 
 ```Kotlin
 fun aiFi_gotMessage(messageData: ByteArray)
 ```
