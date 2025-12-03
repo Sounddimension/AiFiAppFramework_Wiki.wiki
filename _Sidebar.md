@@ -33,6 +33,7 @@
   - [DeviceOS](DeviceOS)
   - [PermissionResource](PermissionResource)
   - [PlayButtonIcon](PlayButtonIcon)
+  - [AiFiVideoPlayer](AiFiVideoPlayer)
 
   </details>
 

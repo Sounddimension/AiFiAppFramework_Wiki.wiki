@@ -29,16 +29,21 @@ AiFiFrameworkInterface
 | Bool | [`isAiFiActive()`](#isAiFiActive)<br> Checks if the AiFi feature is active.|
 | Void | [`toggleAiFi()`](#toggleAiFi)<br> Toggles the state of the AiFi feature.|
 | [PlayerState](PlayerState) | [`getPlayerState()`](#getPlayerState)<br> Retrieves the current state of the player.|
-| Void | [`setSourceLocalFile(_ url: URL)`](#setSourceLocalFile)<br> Sets the audio source from a local file URL.|
-| Void | [`setSourceLocalFile(_ file: AVAudioFile)`](#setSourceLocalFile)<br> Sets the audio source from an AVAudioFile.|
-| Void | [`setSourceLocalFile(_ file: AVAudioFile)`](#setSourceLocalFile)<br> Sets the audio source from an AVAudioFile.|
+| Void | [`setSourceLocalFile(_ url: URL)`](#setSourceLocalFile)<br> Sets the audio source from a local file URL. (Depricated)|
+| Void | [`setSourceLocalFile(_ file: AVAudioFile)`](#setSourceLocalFile)<br> Sets the audio source from an AVAudioFile. (Depricated)|
 | Void | [`setSourceCustomSource`](#setSourceCustomSource)``(_ src: ``[`AiFiCustomAudioSource`](AiFiCustomAudioSource)``)``<br> Sets a custom audio source.|
 | Void | [`setSourceStream(_ url: URL, _ radioStreamFileTypeHint: AudioFileTypeID)`](#setSourceStream)<br> Sets the audio source as a stream.|
-| Void | [`setSourceCloudFile(_ url: URLRequest, _ fileTypeHint: AudioFileTypeID)`](#setSourceCloudFile)<br> Sets the audio source from a cloud file.|
+| Void | [`setSource(_ url:URL)`](#setSource) <br/> Sets the source from the URL. |
+| Void | [`setSource(_ request:URLRequest)`](#setSource) <br/> Sets the source from the URLRequest. |
+| Void | [`setSourceHLS(_ url: URL)`](#setSourceHLS) <br/> Used when AiFi acts as audio player for video content in HLS-format.|
+| AVAsset? | [`setVideoSource(_ url: URL)`](#setVideoSource) <br/> Used to set the source and still get a AVAsset to send to a videoplayer while making sure that there only is one stream.|
+| AVAsset? | [`setVideoSource(_ request: URLRequest)`](#setVideoSource) <br/> Used to set the source and still get a AVAsset to send to a videoplayer while making sure that there only is one stream.|
+| Void | [`setSourceCloudFile(_ url: URLRequest, _ fileTypeHint: AudioFileTypeID)`](#setSourceCloudFile)<br> Sets the audio source from a cloud file. (Depricated)|
 | Void | [`setNoSource()`](#setNoSource)<br> Clears the current audio source.|
 | Void | [`prepareNextSource(_ url: URL)`](#prepareNextSource)<br> Prepares the next audio source from a URL.|
-| Void | [`prepareNextSource(_ url: URLRequest, _ fileTypeHint: AudioFileTypeID)`](#prepareNextSource)<br> Prepares the next audio source from a cloud file.|
-| Void | [`prepareNextSource(_ file: AVAudioFile)`](#prepareNextSource)<br> Prepares the next audio source from an AVAudioFile.|
+| Void | [`prepareNextSource(_ request: URLRequest)`](#prepareNextSource)<br> Prepares the next audio source from a URLRequest.|
+| Void | [`prepareNextSource(_ url: URLRequest, _ fileTypeHint: AudioFileTypeID)`](#prepareNextSource)<br> Prepares the next audio source from a cloud file.(Depricated)|
+| Void | [`prepareNextSource(_ file: AVAudioFile)`](#prepareNextSource)<br> Prepares the next audio source from an AVAudioFile.(Depricated)|
 | Void | [`clearPreparedSource()`](#clearPreparedSource)<br> Clears any prepared audio source.|
 | Void | [`playPause()`](#playPause)<br> Toggles between play and pause states.|
 | Void | [`pause()`](#pause)<br> Pauses the audio playback.|
@@ -210,6 +215,8 @@ func getPlayerState() -> PlayerState
 | [PlayerState](PlayerState) |A [PlayerState](PlayerState) structure. |
 
 ## Source Setting and Management
+### setSourceLocalFile
+![Deprecated](https://img.shields.io/badge/status-deprecated-red) <br/>
 Sets the audio source from a local file URL.
 ```swift
 func setSourceLocalFile(_ url: URL)
@@ -220,6 +227,7 @@ func setSourceLocalFile(_ url: URL)
 
 
 ### setSourceLocalFile
+![Deprecated](https://img.shields.io/badge/status-deprecated-red) <br/>
 Sets the audio source from an AVAudioFile.
 ```swift
 func setSourceLocalFile(_ file: AVAudioFile)
@@ -238,6 +246,27 @@ func setSourceCustomSource(_ src: AiFiCustomAudioSource)
 | -------------- | --------------- |
 | [AiFiCustomAudioSource](AiFiCustomAudioSource) | src: An object conforming to [AiFiCustomAudioSource](AiFiCustomAudioSource).|
 
+
+### setSource
+ Sets the source from the url
+```Swift
+func setSource(_ url:URL)
+```
+
+| Parameter | |
+| -------------- | --------------- |
+| URL | url: The URL to the content.|
+
+
+### setSource
+ Sets the source from the url request. This gives the implementor a chance to add any cookies or the like to pass auth of the server
+```Swift
+func setSource(_ request:URLRequest)
+```
+
+| Parameter | |
+| -------------- | --------------- |
+| URLRequest | request: The URLRequest to the content. |
 
 
 ### setSourceStream
@@ -259,7 +288,50 @@ func setSourceStream(_ url: URL, _ radioStreamFileTypeHint: AudioFileTypeID)
 | URL | url: The URL of the stream.|
 | AudioFileTypeID | radioStreamFileTypeHint: A hint for the file type (defaults to mp3, kAudioFileMP3Type).|
 
+
+### setSourceHLS
+ Used when AiFi acts as audio player for video content in HLS-format.
+```Swift
+func setSourceHLS(_ url: URL)
+```
+
+| Parameter | |
+| -------------- | --------------- |
+| URL | url: URL to m3u8 file. |
+
+
+### setVideoSource
+ Used to set the source and still get a AVAsset to send to a videoplayer while making sure that there only is one stream.
+
+```Swift
+func setVideoSource(_ url: URL) -> AVAsset?
+```
+
+| Parameter |  |
+| -------------- | --------------- |
+| URL | url: url to the source (local or online) |
+
+| Returns | |
+| -------------- | --------------- |
+| AVAsset? | to feed into a video player or use in any other way.|
+
+### setVideoSource
+ Used to set the source and still get a AVAsset to send to a videoplayer while making sure that there only is one stream.
+
+```Swift
+func setVideoSource(_ url: URL) -> AVAsset?
+```
+
+| Parameter |  |
+| -------------- | --------------- |
+| URLRequest | request: URLRequest to the source. |
+
+| Returns | |
+| -------------- | --------------- |
+| AVAsset? | to feed into a video player or use in any other way.|
+
 ### setSourceCloudFile
+![Deprecated](https://img.shields.io/badge/status-deprecated-red) <br/>
 Note: file type hints defaults to mp3 if nothing is set. Suggestion for common formats:
 - mp3    : kAudioFileMP3Type
 - aac    : kAudioFileAAC_ADTSType
@@ -292,7 +364,18 @@ func prepareNextSource(_ url: URL)
 | -------------- | --------------- |
 | URL | url: The URL of the next audio source.|
 
+
 ### prepareNextSource
+Prepares the next audio source from a URL.
+```swift
+func prepareNextSource(_ url: URL)
+```
+| Parameters | |
+| -------------- | --------------- |
+| URLRequest | request: The URLRequest of the next audio source.|
+
+### prepareNextSource
+![Deprecated](https://img.shields.io/badge/status-deprecated-red) <br/>
 Prepares the next audio source from a cloud file.
 ```swift
 func prepareNextSource(_ url: URLRequest, _ fileTypeHint: AudioFileTypeID)
@@ -303,6 +386,7 @@ func prepareNextSource(_ url: URLRequest, _ fileTypeHint: AudioFileTypeID)
 | AudioFileTypeID | fileTypeHint: A hint for the file type.|
 
 ### prepareNextSource
+![Deprecated](https://img.shields.io/badge/status-deprecated-red) <br/>
 Prepares the next audio source from an AVAudioFile.
 ```swift
 func prepareNextSource(_ file: AVAudioFile)
