@@ -246,29 +246,6 @@ func setSourceCustomSource(_ src: AiFiCustomAudioSource)
 | -------------- | --------------- |
 | [AiFiCustomAudioSource](AiFiCustomAudioSource) | src: An object conforming to [AiFiCustomAudioSource](AiFiCustomAudioSource).|
 
-<!--
-### setSource
- Sets the source from the url
-```Swift
-func setSource(_ url:URL)
-```
-
-| Parameter | |
-| -------------- | --------------- |
-| URL | url: The URL to the content.|
-
-
-### setSource
- Sets the source from the url request. This gives the implementor a chance to add any cookies or the like to pass auth of the server
-```Swift
-func setSource(_ request:URLRequest)
-```
-
-| Parameter | |
-| -------------- | --------------- |
-| URLRequest | request: The URLRequest to the content. |
--->
-
 ### setSourceStream
 Note: file type hints defaults to mp3 if nothing is set. Suggestion for common formats:
 - mp3    : kAudioFileMP3Type
