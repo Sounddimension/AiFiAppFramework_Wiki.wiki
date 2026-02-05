@@ -29,6 +29,7 @@ AiFiFrameworkInterface
 | Bool | [`isAiFiActive()`](#isAiFiActive)<br> Checks if the AiFi feature is active.|
 | Void | [`toggleAiFi()`](#toggleAiFi)<br> Toggles the state of the AiFi feature.|
 | [PlayerState](PlayerState) | [`getPlayerState()`](#getPlayerState)<br> Retrieves the current state of the player.|
+| Void | [`setBufferSize(size: Double)`](#setBufferSize)<br> Sets the size of the audio buffer between host and client. The min is 0.1 sec. |
 | Void | [`setSourceLocalFile(_ url: URL)`](#setSourceLocalFile)<br> Sets the audio source from a local file URL. (Depricated)|
 | Void | [`setSourceLocalFile(_ file: AVAudioFile)`](#setSourceLocalFile)<br> Sets the audio source from an AVAudioFile. (Depricated)|
 | Void | [`setSourceCustomSource`](#setSourceCustomSource)``(_ src: ``[`AiFiCustomAudioSource`](AiFiCustomAudioSource)``)``<br> Sets a custom audio source.|
@@ -213,6 +214,15 @@ func getPlayerState() -> PlayerState
 | Returns | |
 | -------------- | --------------- |
 | [PlayerState](PlayerState) |A [PlayerState](PlayerState) structure. |
+
+## Player Controls
+Sets the size of the audio buffer between host and client. The min is 0.1 sec. This buffer is to ensure that the host has enough time to encode and distribute all audio data.
+```swift
+func setBufferSize(size:Double)
+```
+| Parameter | |
+| -------------- | --------------- |
+| Double | The new size of the buffer. Min:0.1 Max:20 |
 
 ## Source Setting and Management
 ### setSourceLocalFile
